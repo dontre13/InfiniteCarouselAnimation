@@ -1,0 +1,40 @@
+/*This outer wrapper is needed to handle the overflow */
+.carousel{
+    margin: 100px auto;
+    width: 90%;
+    border: 2px solid black;
+    display: flex;
+    overflow-x: auto;
+}
+
+
+.carousel::-webkit-scrollbar{
+    display: none; 
+}
+
+/*group is what should be moved, within the container carousel */
+.group{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1em;
+    animation: spin 10s infinite linear;
+    padding-right: 1em;
+
+}
+.card{
+    flex: 0 0 5em; /*The element will always be exactly 5em wide (or tall, depending on flex direction), and it won’t stretch or shrink */
+    height: 5em;
+    padding: 1em;
+    background: cornflowerblue;
+    font-size: 3rem;
+    border-radius: .2rem;
+    text-align: center;
+    align-content: center;
+}
+
+@keyframes spin{
+    from {translate: 0;}
+    to {translate: -100%}
+
+}
